@@ -1,0 +1,130 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color:#bd005e;
+
+}
+
+h1 {
+color: #ffcbdb;
+text-align: center;
+font-size:50px ;
+font-family: 'Brush Script MT, Brush Script Std, cursive';
+
+}
+
+#embaralhar {
+display: block;
+margin: 50px auto;
+border: 2px solid rgb(255, 191, 218);
+background-color:#ffeef3;
+color: rgb(0, 0, 0);
+border-radius: 5px;
+font-family: 'Times New Roman', Times, serif;
+padding:12px 25px;
+font-size: 15px;
+
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e04693;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    margin-bottom: 30px;
+}
+
+#embaralhar {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    background-color: rgb(255, 255, 255);
+    color: #ff008c;
+    font-weight: bold;
+}
+
+/* Tabuleiro com grid */
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(5, 120px);
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Cartão */
+.cartao {
+    width: 120px;
+    height: 180px;
+    perspective: 1000px;
+    position: relative;
+}
+
+.cartao > div {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    position: absolute;
+    backface-visibility: hidden;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+/* Verso e frente */
+.cartao .verso {
+    transform: rotateY(0deg); /* verso visível inicialmente */
+}
+
+.cartao .frente {
+    transform: rotateY(180deg); /* frente escondida */
+}
+
+/* Hover: virar carta */
+.cartao:hover .verso {
+    transform: rotateY(180deg); /* esconde o verso */
+}
+
+.cartao:hover .frente {
+    transform: rotateY(0deg); /* mostra a frente sem espelhamento */
+}
+
+/* Imagens */
+.cartao .verso img,
+.cartao .frente img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .tabuleiro {
+        grid-template-columns: repeat(4, 100px);
+    }
+    .cartao {
+        width: 100px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 600px) {
+    .tabuleiro {
+        grid-template-columns: repeat(2, 90px);
+    }
+    .cartao {
+        width: 90px;
+        height: 135px;
+    }
+}
+
+footer {
+    padding: 50px;
+    font-size: 16px;
+}
